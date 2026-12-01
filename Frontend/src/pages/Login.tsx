@@ -33,56 +33,52 @@ export default function Login() {
   const [message, setMessage] = useState(location.state?.message || "");
 
   const handleLogin = async (
-    e: React.FormEvent<HTMLFormElement>
-  ) => {
-    e.preventDefault();
+  e: React.FormEvent<HTMLFormElement>
+) => {
+  e.preventDefault();
 
-    setMessage("");
-    setIsError(false);
+  setMessage("");
+  setIsError(false);
 
-    if (!username.trim() || !password) {
-      setIsError(true);
-      setMessage("Please enter your email and password.");
-      return;
-    }
+  if (!username.trim() || !password) {
+    setIsError(true);
+    setMessage("Please enter your email and password.");
+    return;
+  }
 
-    try {
-      setLoading(true);
+  try {
+    setLoading(true);
 
-      const response = await loginUser(
-        {
-          email: username.trim(),
-          password: password,
-        },
-        rememberMe
+    await loginUser(
+      {
+        email: username.trim(),
+        password: password,
+      },
+      rememberMe
+    );
+
+    navigate("/dashboard", { replace: true });
+
+  } catch (error: unknown) {
+    setIsError(true);
+
+    if (axios.isAxiosError(error)) {
+      setMessage(
+        error.response?.data?.message ||
+        "Login failed. Please check your credentials."
       );
-
-      setMessage("Login successful!");
-
-      navigate("/dashboard", {
-        replace: true,
-      });
-
-    } catch (error: unknown) {
-
-      setIsError(true);
-
-      if (axios.isAxiosError(error)) {
-        setMessage(
-          error.response?.data?.message ||
-          (error.response
-            ? "Login failed."
-            : "Unable to connect to the backend.")
-        );
-      } else {
-        setMessage("Something went wrong.");
-      }
-
-    } finally {
-      setLoading(false);
+    } else {
+      setMessage(
+        error instanceof Error
+          ? error.message
+          : "Something went wrong."
+      );
     }
-  };
 
+  } finally {
+    setLoading(false);
+  }
+};
   const handleSocialLogin = (provider: string) => {
     setMessage(`${provider} authentication is not connected.`);
   };
@@ -256,10 +252,10 @@ export default function Login() {
         </p>
 
         {message && (
-          <p className="login-message" role="status">
-            {message}
-          </p>
-        )}
+  <p className={`login-message ${isError ? "error" : "success"}`}>
+    {message}
+  </p>
+)}
       </motion.main>
     </div>
   );

@@ -697,3 +697,17 @@ button:focus-visible {
     font-size: 13px;
   }
 }
+.login-message {
+  font-size: 14px;
+  text-align: center;
+  margin-top: 15px;
+  font-weight: 500;
+}
+
+.login-message.error {
+  color: #ef4444;
+}
+
+.login-message.success {
+  color: #16a34a;
+}

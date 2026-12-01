@@ -12,10 +12,14 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 import org.springframework.web.cors.*;
 import java.util.List;
 
+import org.springframework.beans.factory.annotation.Value;
 @Configuration
 @RequiredArgsConstructor
 public class SecurityConfig {
-
+	
+	@Value("${app.frontend.url}")
+	private String frontendUrl;
+	
     private final JwtAuthFilter jwtAuthFilter;
 
     @Bean
@@ -73,29 +77,34 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
 
-        CorsConfiguration configuration =
-                new CorsConfiguration();
+        CorsConfiguration config = new CorsConfiguration();
 
-        configuration.setAllowedOrigins(
-            List.of("http://localhost:5173")
+        config.setAllowedOrigins(
+            List.of(
+                "http://localhost:5173",
+                frontendUrl
+            )
         );
 
-        configuration.setAllowedMethods(
-            List.of("GET", "POST", "PUT",
-                    "DELETE", "PATCH", "OPTIONS")
+        config.setAllowedMethods(
+            List.of(
+                "GET",
+                "POST",
+                "PUT",
+                "DELETE",
+                "PATCH",
+                "OPTIONS"
+            )
         );
 
-        configuration.setAllowedHeaders(
+        config.setAllowedHeaders(
             List.of("Authorization", "Content-Type")
         );
 
         UrlBasedCorsConfigurationSource source =
-                new UrlBasedCorsConfigurationSource();
+            new UrlBasedCorsConfigurationSource();
 
-        source.registerCorsConfiguration(
-            "/**",
-            configuration
-        );
+        source.registerCorsConfiguration("/**", config);
 
         return source;
     }
