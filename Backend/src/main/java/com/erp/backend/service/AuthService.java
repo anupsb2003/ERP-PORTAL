@@ -1,9 +1,11 @@
 package com.erp.backend.service;
 
 import com.erp.backend.dto.*;
+import com.erp.backend.entity.Role;
 import com.erp.backend.entity.User;
 import com.erp.backend.repository.UserRepository;
 
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 
 import org.springframework.http.HttpStatus;
@@ -25,7 +27,7 @@ public class AuthService {
     private final JwtService jwtService;
 
     // Register User
-
+    
     public String signup(SignupRequest request) {
 
         String email = request.email()
@@ -55,7 +57,7 @@ public class AuthService {
                 .password(
                     passwordEncoder.encode(request.password())
                 )
-                .role("EMPLOYEE")
+                .role(Role.STUDENT)
                 .build();
 
         userRepository.save(user);

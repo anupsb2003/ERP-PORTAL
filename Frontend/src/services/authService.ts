@@ -1,50 +1,57 @@
 import api from "./api";
 
-interface SignupRequest {
-  fullName: string;
-  email: string;
-  password: string;
-}
+import type {
+  AuthResponse,
+  LoginRequest,
+  SignupRequest,
+  User,
+} from "../types/auth";
 
-interface LoginRequest {
-  email: string;
-  password: string;
-}
+export const signupUser = async (
+  data: SignupRequest
+) => {
+  const response = await api.post(
+    "/auth/signup",
+    data
+  );
 
-// Signup
-export const signupUser = async (data: SignupRequest) => {
-  const response = await api.post("/auth/signup", data);
   return response.data;
 };
 
-// Login
 export const loginUser = async (
   data: LoginRequest,
   rememberMe = false
-) => {
-  const response = await api.post("/auth/login", data);
+): Promise<AuthResponse> => {
 
-  const token = response.data.token;
+  const response = await api.post<AuthResponse>(
+    "/auth/login",
+    data
+  );
 
-  if (!token || typeof token !== "string") {
-    throw new Error("Authentication token is missing.");
+  const user = response.data;
+
+  if (!user.token) {
+    throw new Error("Authentication token missing.");
   }
 
-  // Remove previous tokens
-  localStorage.removeItem("token");
-  sessionStorage.removeItem("token");
-
-  // Store JWT token
-  if (rememberMe) {
-    localStorage.setItem("token", token);
-  } else {
-    sessionStorage.setItem("token", token);
+  if (
+    user.role !== "ADMIN" &&
+    user.role !== "STUDENT"
+  ) {
+    throw new Error("Invalid user role.");
   }
 
-  return response.data;
+  logoutUser();
+
+  const storage = rememberMe
+    ? localStorage
+    : sessionStorage;
+
+  storage.setItem("token", user.token);
+
+  return user;
 };
 
-// Get JWT token
 export const getToken = (): string | null => {
   return (
     localStorage.getItem("token") ||
@@ -52,18 +59,20 @@ export const getToken = (): string | null => {
   );
 };
 
-// Get current logged-in user
-export const getCurrentUser = async () => {
-  const response = await api.get("/auth/me");
-  return response.data;
-};
+export const getCurrentUser =
+  async (): Promise<User> => {
 
-// Check authentication
+    const response = await api.get<User>(
+      "/auth/me"
+    );
+
+    return response.data;
+  };
+
 export const isAuthenticated = (): boolean => {
   return Boolean(getToken());
 };
 
-// Logout
 export const logoutUser = (): void => {
   localStorage.removeItem("token");
   sessionStorage.removeItem("token");

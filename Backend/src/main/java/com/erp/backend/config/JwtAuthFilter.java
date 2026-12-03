@@ -27,6 +27,7 @@ import io.jsonwebtoken.JwtException;
 import java.io.IOException;
 import java.util.List;
 
+
 @Component
 @RequiredArgsConstructor
 public class JwtAuthFilter extends OncePerRequestFilter {
@@ -62,19 +63,19 @@ public class JwtAuthFilter extends OncePerRequestFilter {
                     userRepository.findByEmail(email)
                         .ifPresent(user -> {
 
-                            var authentication =
-                                new UsernamePasswordAuthenticationToken(
-                                    user.getEmail(),
-                                    null,
-                                    List.of(
-                                        new SimpleGrantedAuthority(
-                                            "ROLE_" + user.getRole()
-                                        )
-                                    )
-                                );
+                        	UsernamePasswordAuthenticationToken authentication =
+                        	        new UsernamePasswordAuthenticationToken(
+                        	            user.getEmail(),
+                        	            null,
+                        	            List.of(
+                        	                new SimpleGrantedAuthority(
+                        	                    "ROLE_" + user.getRole().name()
+                        	                )
+                        	            )
+                        	        );
 
-                            SecurityContextHolder.getContext()
-                                .setAuthentication(authentication);
+                        	SecurityContextHolder.getContext()
+                        	        .setAuthentication(authentication);
                         });
                 }
 

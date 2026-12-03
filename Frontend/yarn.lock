@@ -361,15 +361,14 @@ asynckit@^0.4.0:
   resolved "https://registry.npmjs.org/asynckit/-/asynckit-0.4.0.tgz"
   integrity sha512-Oei9OH4tRh0YqU3GxhX79dM/mwVgvbZJaSNaRk+bshkj0S5cfHcgYakreBjrHwatXKbz+IoIdYLxrKim2MjW0Q==
 
-axios@^1.21.1:
-  version "1.21.1"
-  resolved "https://registry.npmjs.org/axios/-/axios-1.21.1.tgz"
-  integrity sha512-6eI5Q/Y4u/Um9dDlsRoq5pY2rxnUTv+L4PpLitnbk/i4jb3MxLZ5CsN5Ih3IysbeRYK4pR+P7qfMsOQl9fwwFQ==
+axios@^1.22.0:
+  version "1.22.0"
+  resolved "https://registry.npmjs.org/axios/-/axios-1.22.0.tgz"
+  integrity sha512-lVasoE0YvI6ep7jo1dAsukB7lV6VO7uqQZv03ylIc4g7Y2Vamnl0Fim+EBPgp24gUPgqbDXRAMvynAW4KK119g==
   dependencies:
     follow-redirects "^1.16.2"
     form-data "^4.0.6"
     https-proxy-agent "^5.0.1"
-    proxy-from-env "^2.1.0"
 
 base64-js@^1.3.1, base64-js@^1.5.1:
   version "1.5.1"
@@ -760,10 +759,10 @@ local-pkg@^2.0.0:
     pkg-types "^2.3.1"
     quansync "^1.0.0"
 
-lucide-react@^1.85.0:
-  version "1.85.0"
-  resolved "https://registry.npmjs.org/lucide-react/-/lucide-react-1.85.0.tgz"
-  integrity sha512-LKMsNNmDCJnnx/sPm5A4HrOXN/x/+nxfxwaud7s2Z7RX7mukpJyyySCH10bO0PIDQvQofMOIoBzd6q7CxMxGiQ==
+lucide-react@^1.87.0:
+  version "1.87.0"
+  resolved "https://registry.npmjs.org/lucide-react/-/lucide-react-1.87.0.tgz"
+  integrity sha512-SknCZh7z3kMrElgPqccejETuS8GQwm69UoISu9XyeyXZIXdVUmrBukvbfAsy81JwrrojoiyZmnYRo/uzABIpFw==
 
 maath@^0.10.8:
   version "0.10.8"
@@ -938,11 +937,6 @@ promise-worker-transferable@^1.0.4:
   dependencies:
     is-promise "^2.1.0"
     lie "^3.0.2"
-
-proxy-from-env@^2.1.0:
-  version "2.1.0"
-  resolved "https://registry.npmjs.org/proxy-from-env/-/proxy-from-env-2.1.0.tgz"
-  integrity sha512-cJ+oHTW1VAEa8cJslgmUZrc+sjRKgAKl3Zyse6+PV38hZe/V6Z14TbCuXcan9F9ghlz4QrFr2c92TNF82UkYHA==
 
 quansync@^1.0.0:
   version "1.0.0"

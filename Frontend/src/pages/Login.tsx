@@ -35,6 +35,7 @@ export default function Login() {
   const handleLogin = async (
   e: React.FormEvent<HTMLFormElement>
 ) => {
+
   e.preventDefault();
 
   setMessage("");
@@ -47,27 +48,48 @@ export default function Login() {
   }
 
   try {
+
     setLoading(true);
 
-    await loginUser(
+    const response = await loginUser(
       {
         email: username.trim(),
-        password: password,
+        password,
       },
       rememberMe
     );
 
-    navigate("/dashboard", { replace: true });
+    if (response.role === "ADMIN") {
+
+      navigate("/admin/dashboard", {
+        replace: true,
+      });
+
+    } else if (response.role === "STUDENT") {
+
+      navigate("/student/dashboard", {
+        replace: true,
+      });
+
+    } else {
+
+      setIsError(true);
+      setMessage("Invalid account role.");
+    }
 
   } catch (error: unknown) {
+
     setIsError(true);
 
     if (axios.isAxiosError(error)) {
+
       setMessage(
         error.response?.data?.message ||
         "Login failed. Please check your credentials."
       );
+
     } else {
+
       setMessage(
         error instanceof Error
           ? error.message
@@ -76,6 +98,7 @@ export default function Login() {
     }
 
   } finally {
+
     setLoading(false);
   }
 };
@@ -250,9 +273,12 @@ export default function Login() {
         <p className="login-footer">
           PLAY • COMPETE • GROW TOGETHER
         </p>
-
-        {message && (
-  <p className={`login-message ${isError ? "error" : "success"}`}>
+              {message && (
+  <p
+    className={`login-message ${
+      isError ? "error" : "success"
+    }`}
+  >
     {message}
   </p>
 )}

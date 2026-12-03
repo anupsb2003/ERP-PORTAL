@@ -1,60 +1,93 @@
 import { useEffect, useState } from "react";
-import { Navigate } from "react-router-dom";
 import type { ReactNode } from "react";
+
+import {
+  Navigate,
+  useLocation,
+} from "react-router-dom";
 
 import {
   getCurrentUser,
   isAuthenticated,
-  logoutUser,
 } from "../services/authService";
+
+import type { Role, User } from "../types/auth";
 
 interface ProtectedRouteProps {
   children: ReactNode;
+  allowedRoles: Role[];
 }
 
 const ProtectedRoute = ({
   children,
+  allowedRoles,
 }: ProtectedRouteProps) => {
 
-  const [loading, setLoading] = useState(true);
-  const [authorized, setAuthorized] = useState(false);
+  const location = useLocation();
+
+  const [user, setUser] =
+    useState<User | null>(null);
+
+  const [verifiedPath, setVerifiedPath] =
+    useState<string | null>(null);
 
   useEffect(() => {
+
+    let active = true;
+
     const verifyUser = async () => {
 
-      if (!isAuthenticated()) {
-        setLoading(false);
-        return;
-      }
-
       try {
-        await getCurrentUser();
-        setAuthorized(true);
+
+        if (!isAuthenticated()) {
+          if (active) setUser(null);
+          return;
+        }
+
+        const currentUser =
+          await getCurrentUser();
+
+        if (active) {
+          setUser(currentUser);
+        }
+
       } catch {
-        logoutUser();
-        setAuthorized(false);
+
+        if (active) {
+          setUser(null);
+        }
+
       } finally {
-        setLoading(false);
+
+        if (active) {
+          setVerifiedPath(location.key);
+        }
       }
     };
 
-    verifyUser();
-  }, []);
+    void verifyUser();
 
-  if (loading) {
+    return () => {
+      active = false;
+    };
+
+  }, [location.key]);
+
+  if (verifiedPath !== location.key) {
     return (
-      <div style={{
-        minHeight: "100vh",
-        display: "grid",
-        placeItems: "center"
-      }}>
-        Verifying authentication...
+      <div className="page-loader">
+        <div className="loading-spinner" />
+        <p>Verifying authentication...</p>
       </div>
     );
   }
 
-  if (!authorized) {
+  if (!user) {
     return <Navigate to="/login" replace />;
+  }
+
+  if (!allowedRoles.includes(user.role)) {
+    return <Navigate to="/unauthorized" replace />;
   }
 
   return <>{children}</>;

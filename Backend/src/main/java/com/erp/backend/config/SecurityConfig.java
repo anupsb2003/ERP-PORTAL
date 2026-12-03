@@ -54,17 +54,24 @@ public class SecurityConfig {
 
             .authorizeHttpRequests(auth -> auth
 
-                .requestMatchers(
-                    "/api/auth/signup",
-                    "/api/auth/login",
-                    "/error"
-                ).permitAll()
+            	    .requestMatchers(
+            	        "/api/auth/login",
+            	        "/api/auth/signup",
+            	        "/error"
+            	    ).permitAll()
 
-                .requestMatchers("/api/admin/**")
-                .hasRole("ADMIN")
+            	    .requestMatchers("/api/admin/**")
+            	        .hasRole("ADMIN")
 
-                .anyRequest().authenticated()
-            )
+            	    .requestMatchers("/api/student/**")
+            	        .hasRole("STUDENT")
+
+            	    .requestMatchers("/api/auth/me")
+            	        .authenticated()
+
+            	    .anyRequest()
+            	        .denyAll()
+            	)
 
             .addFilterBefore(
                 jwtAuthFilter,
